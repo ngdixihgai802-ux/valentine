@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine 14/3</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+}
+
+.container{
+margin-top:50px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin:5px;
+}
+
+.question{
+display:none;
+}
+
+#gift{
+font-size:120px;
+cursor:pointer;
+display:none;
+}
+
+#letter{
+display:none;
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+width:70%;
+margin:auto;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.progress{
+width:300px;
+height:20px;
+background:#ddd;
+margin:auto;
+border-radius:10px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#ff4d6d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💌 Valentine bí mật 💌</h1>
+
+<div id="login">
+
+<p>Nhập mật khẩu để vào</p>
+
+<input id="pass" type="password">
+
+<br><br>
+
+<button onclick="checkPass()">Vào</button>
+
+</div>
+
+
+<div id="quiz">
+
+<div class="question" id="q1">
+
+<h3>1. Món ăn em thích nhất là gì?</h3>
+
+<button onclick="wrong()">A. Gà rán</button>
+<button onclick="correct(2)">B. Khoai tây</button>
+<button onclick="wrong()">C. Mì ý</button>
+<button onclick="wrong()">D. Sushi</button>
+
+</div>
+
+
+<div class="question" id="q2">
+
+<h3>2. Đồ uống em thích nhất là:</h3>
+
+<button onclick="wrong()">A. Trà đào</button>
+<button onclick="correct(3)">B. Matcha latte / socola</button>
+<button onclick="wrong()">C. Cà phê sữa</button>
+<button onclick="wrong()">D. Trà sữa</button>
+
+</div>
+
+
+<div class="question" id="q3">
+
+<h3>3. Em thích anh gọi em bằng gì nhất?</h3>
+
+<button onclick="wrong()">A. Bé</button>
+<button onclick="wrong()">B. Cục cưng</button>
+<button onclick="correct(4)">C. Công chúa nhỏ</button>
+<button onclick="wrong()">D. Em yêu</button>
+
+</div>
+
+
+<div class="question" id="q4">
+
+<h3>4. Khi em buồn, em muốn anh làm gì nhất?</h3>
+
+<button onclick="wrong()">A. Để em yên</button>
+<button onclick="wrong()">B. Nhắn ổn không</button>
+<button onclick="correct(5)">C. Nhẹ nhàng dỗ dành</button>
+<button onclick="wrong()">D. Mua đồ ăn</button>
+
+</div>
+
+
+<div class="question" id="q5">
+
+<h3>5. Đi chơi với em, em thích nhất là:</h3>
+
+<button onclick="wrong()">A. Xem phim</button>
+<button onclick="correct(6)">B. Đi ăn</button>
+<button onclick="wrong()">C. Đi dạo</button>
+<button onclick="wrong()">D. Trung tâm thương mại</button>
+
+</div>
+
+
+<div class="question" id="q6">
+
+<h3>6. Điều em ghét nhất khi anh làm là:</h3>
+
+<button onclick="wrong()">A. Ít nhắn tin</button>
+<button onclick="wrong()">B. Chơi game</button>
+<button onclick="correct(7)">C. Vô tâm</button>
+<button onclick="wrong()">D. Ngủ sớm</button>
+
+</div>
+
+
+<div class="question" id="q7">
+
+<h3>7. Thể loại phim em thích là:</h3>
+
+<button onclick="wrong()">A. Hài</button>
+<button onclick="wrong()">B. Hành động</button>
+<button onclick="correct(8)">C. Kinh dị / ngôn tình</button>
+<button onclick="wrong()">D. Hoạt hình</button>
+
+</div>
+
+
+<div class="question" id="q8">
+
+<h3>8. Điều nhỏ khiến em vui là:</h3>
+
+<button onclick="wrong()">A. Nhắn tin</button>
+<button onclick="wrong()">B. Nhớ ngày</button>
+<button onclick="correct(9)">C. Tạo bất ngờ</button>
+<button onclick="wrong()">D. Chọc cười</button>
+
+</div>
+
+
+<div class="question" id="q9">
+
+<h3>9. Nếu anh muốn làm em cảm động</h3>
+
+<button onclick="wrong()">A. Quà đắt</button>
+<button onclick="wrong()">B. Đi xa</button>
+<button onclick="correct(10)">C. Điều bất ngờ</button>
+<button onclick="wrong()">D. Nhắn ngọt</button>
+
+</div>
+
+
+<div class="question" id="q10">
+
+<h3>10. Nếu anh tặng quà cho em</h3>
+
+<button onclick="wrong()">A. Đúng món</button>
+<button onclick="wrong()">B. Đắt tiền</button>
+<button onclick="showGift()">C. Anh tặng là thích</button>
+<button onclick="wrong()">D. Không cần</button>
+
+</div>
+
+</div>
+
+
+<div id="gift">
+
+🎁
+
+<p>Nhấn mở quà nhiều lần</p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+
+<div id="letter">
+
+<h2>💖 Gửi anh 💖</h2>
+
+<p>
+
+Hôm nay là Valentine 14/3, ngày mà em muốn nói với anh những điều em vẫn luôn giữ trong lòng...
+
+Trong thế giới rộng lớn này có hàng triệu người lướt qua nhau nhưng thật may mắn vì em đã gặp được anh...
+
+Anh không phải kiểu người lãng mạn cũng không giỏi nói lời ngọt ngào...
+
+Nhưng dù anh có ngốc nghếch thế nào đi nữa anh vẫn là người mà em muốn ở cạnh...
+
+Valentine này em chỉ muốn nói thật lòng rằng...
+
+Em rất biết ơn vì anh đã xuất hiện trong cuộc đời em.
+
+Chúc anh một Valentine thật vui  
+và hy vọng những Valentine sau này  
+người đứng cạnh anh vẫn sẽ là em.
+
+</p>
+
+</div>
+
+
+<audio autoplay loop>
+
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+
+</audio>
+
+</div>
+
+
+<script>
+
+function checkPass(){
+
+let p=document.getElementById("pass").value
+
+if(p=="1403"){
+
+document.getElementById("login").style.display="none"
+
+document.getElementById("q1").style.display="block"
+
+}else{
+
+alert("Sai mật khẩu rồi :<")
+
+}
+
+}
+
+
+function correct(next){
+
+document.getElementById("q"+(next-1)).style.display="none"
+
+document.getElementById("q"+next).style.display="block"
+
+}
+
+
+function wrong(){
+
+alert("Sai rồi, trả lời lại đi :))")
+
+}
+
+
+function showGift(){
+
+document.getElementById("q10").style.display="none"
+
+document.getElementById("gift").style.display="block"
+
+}
+
+
+let clicks=0
+
+function fillBar(){
+
+clicks++
+
+let percent=clicks*10
+
+document.getElementById("bar").style.width=percent+"%"
+
+if(percent>=100){
+
+document.getElementById("gift").style.display="none"
+
+document.getElementById("letter").style.display="block"
+
+}
+
+}
+
+document.getElementById("gift").onclick=fillBar
+
+</script>
+
+</body>
+
+</html>
